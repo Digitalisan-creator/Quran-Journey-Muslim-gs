@@ -19,6 +19,8 @@ jobs:
       - run: npm install
       - name: Salin data JSON ke aplikasi
         run: cp quran.json tr-en.json tr-ja.json tr-zh.json www/
+      - name: Pakai index.html terbaru
+        run: cp index*.html www/index.html
       - run: npx cap add android
       - name: Pasang ikon aplikasi
         run: |
