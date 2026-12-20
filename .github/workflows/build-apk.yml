@@ -20,6 +20,14 @@ jobs:
       - name: Salin data JSON ke aplikasi
         run: cp quran.json tr-en.json tr-ja.json tr-zh.json www/
       - run: npx cap add android
+      - name: Pasang ikon aplikasi
+        run: |
+          npm install @capacitor/assets --save-dev
+          mkdir -p assets
+          cp icon-only.png assets/icon-only.png
+          cp icon-only.png assets/icon-foreground.png
+          cp icon-only.png assets/icon-background.png
+          npx capacitor-assets generate --android
       - run: npx cap sync android
       - name: Build APK
         run: |
